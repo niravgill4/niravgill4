@@ -1,0 +1,12 @@
+{
+  "name": "Nirav Gill",
+  "tagline": "I build AI tools for learning, privacy and health.",
+  "footer": "UMBC ’29, Meyerhoff Scholar",
+  "credits": "Cognera builds on <a href=\"https://github.com/amosblomqvist/learnharness\">LearnHarness</a> by Amos Blomqvist. CTAP builds on <a href=\"https://github.com/666ghj/MiroFish\">MiroFish</a>.",
+  "hide": [],
+  "projects": {
+    "LearnHarness": { "title": "Cognera", "tagline": "An AI study workspace for any subject.", "screenshot": "images/cognera.jpg" },
+    "OpenSearch": { "tagline": "Private search, encrypted on your own machine.", "icon": "images/opensearch.svg" },
+    "CTAP": { "tagline": "Clinical trials, tested first on simulated patients.", "icon": "images/ctap.svg" }
+  }
+}
