@@ -4,12 +4,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg"><img src="cards/stats-light.svg" width="412" alt="Past year: 115 contributions, 85 commits, 26 pull requests, 3 active projects"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg"><img src="cards/stats-light.svg" width="412" alt="Past year: 117 contributions, 86 commits, 26 pull requests, 3 active projects"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg"><img src="cards/languages-light.svg" width="412" alt="Languages: TypeScript 74%, JavaScript 11%, Python 7%, Vue 4%, Other 4%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark.svg"><img src="cards/contributions-light.svg" width="828" alt="115 contributions in the past year"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark.svg"><img src="cards/contributions-light.svg" width="828" alt="117 contributions in the past year"></picture>
 </p>
 
 <p align="center">
