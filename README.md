@@ -4,12 +4,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg"><img src="cards/stats-light.svg" width="412" alt="Past year: 129 contributions, 89 commits, 31 pull requests, 3 active projects"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg"><img src="cards/languages-light.svg" width="412" alt="Languages: TypeScript 74%, JavaScript 11%, Python 7%, Vue 4%, Other 4%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg"><img src="cards/stats-light.svg" width="412" alt="Past year: 142 contributions, 95 commits, 38 pull requests, 3 active projects"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg"><img src="cards/languages-light.svg" width="412" alt="Languages: TypeScript 67%, Rust 11%, JavaScript 10%, Python 6%, Other 5%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark.svg"><img src="cards/contributions-light.svg" width="828" alt="129 contributions in the past year"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark.svg"><img src="cards/contributions-light.svg" width="828" alt="142 contributions in the past year"></picture>
 </p>
 
 <p align="center">
