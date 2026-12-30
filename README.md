@@ -1,15 +1,19 @@
 <!-- Made by scripts/build.py. Edit profile.json instead. -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/hero-dark.svg"><img src="cards/hero-light.svg" width="828" alt="Nirav Gill. I build AI tools for learning, privacy and health."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/hero-dark.svg"><img src="cards/hero-light.svg" width="828" alt="Nirav Gill. 311,572 lines of code."></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg"><img src="cards/stats-light.svg" width="412" alt="Past year: 151 contributions, 99 commits, 42 pull requests, 4 active projects"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg"><img src="cards/stats-light.svg" width="412" alt="Past year: 152 contributions, 100 commits, 42 pull requests, 4 active projects"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg"><img src="cards/languages-light.svg" width="412" alt="Languages: TypeScript 66%, Rust 12%, JavaScript 11%, Python 6%, Other 5%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark.svg"><img src="cards/contributions-light.svg" width="828" alt="151 contributions in the past year"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark.svg"><img src="cards/contributions-light.svg" width="828" alt="152 contributions in the past year"></picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/niravgill4/Cogneralearning"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-Cogneralearning-dark.svg"><img src="cards/project-Cogneralearning-light.svg" width="828" alt="Cognera. An AI study workspace for any subject."></picture></a>
 </p>
 
 <p align="center">
@@ -18,8 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/niravgill4/through-their-eyes"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-through-their-eyes-dark.svg"><img src="cards/project-through-their-eyes-light.svg" width="412" alt="through-their-eyes. Work in progress: a first-person wildlife game in Rust and WebGL 2 that shows one desert wash through the senses of different animals, modeled on published vision research."></picture></a>
-  <a href="https://github.com/niravgill4/Cogneralearning"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-Cogneralearning-dark.svg"><img src="cards/project-Cogneralearning-light.svg" width="412" alt="Cogneralearning. Cognera: an AI study workspace for learning any subject at your own pace"></picture></a>
+  <a href="https://github.com/niravgill4/through-their-eyes"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-through-their-eyes-dark.svg"><img src="cards/project-through-their-eyes-light.svg" width="828" alt="through-their-eyes. Work in progress: a first-person wildlife game in Rust and WebGL 2 that shows one desert wash through the senses of different animals, modeled on published vision research."></picture></a>
 </p>
 
 <p align="center">
