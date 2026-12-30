@@ -3,7 +3,8 @@
   GITHUB_TOKEN=... python scripts/build.py          use live data
   python scripts/build.py --data saved.json         use a saved API response
 """
-import base64, datetime as dt, json, mimetypes, os, pathlib, sys, textwrap, urllib.request
+import base64, datetime as dt, json, mimetypes, os, pathlib, re, sys, tarfile, textwrap, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -36,6 +37,42 @@ def fetch():
     return body["data"]["user"]
 
 
+CODE = set("""py pyi rs ts tsx js jsx mjs cjs vue svelte astro css scss sass less html sql sh bash ps1 bat c h cc cpp cxx hpp cs java kt
+ kts swift go rb php lua r jl m mm dart scala ex exs hs ml zig sol glsl wgsl hlsl cu cl asm proto graphql tf blood""".split())
+# Other people's packages, build output and generated files are not counted.
+SKIP = re.compile(r"(^|/)(node_modules|vendor|third_party|dist|build|out|target|\.next|\.agents|\.claude|__pycache__|coverage|generated)/"
+                  r"|\.min\.(js|css)$|\.d\.ts$|\.generated\.|(^|/)[^/]*bundle[^/]*\.js$", re.I)
+
+
+def current_name(name, live):
+    """The name a repo has now. GitHub redirects old names, so settings survive a rename."""
+    if name in live:
+        return name
+    req = urllib.request.Request(f"https://api.github.com/repos/{USER}/{name}")
+    if os.environ.get("GITHUB_TOKEN"):
+        req.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=30))["name"]
+    except urllib.error.HTTPError as e:
+        if e.code == 404:  # deleted or private
+            return name
+        raise
+
+
+def count_lines(repo):
+    """Non-blank lines in a repo's source files, read from its default branch."""
+    url = f"https://codeload.github.com/{USER}/{repo}/tar.gz/HEAD"
+    found = {}
+    with urllib.request.urlopen(url, timeout=60) as res, tarfile.open(fileobj=res, mode="r|gz") as tar:
+        for m in tar:
+            path = m.name.partition("/")[2]
+            if m.isfile() and path.rpartition(".")[2].lower() in CODE and not SKIP.search(path):
+                data = tar.extractfile(m).read()
+                if b"\0" not in data[:8000]:
+                    found[path] = sum(1 for line in data.splitlines() if line.strip())
+    return found
+
+
 def text(x, y, s, size, fill, weight=400, anchor="middle", track=0.0):
     return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}" '
             f'letter-spacing="{track * size:.2f}">{escape(str(s))}</text>')
@@ -58,8 +95,8 @@ def data_uri(path):
     return f"data:{mimetypes.guess_type(p.name)[0]};base64,{base64.b64encode(p.read_bytes()).decode()}"
 
 
-def hero(t):
-    return svg(828, 220, text(414, 118, CFG["name"], 76, t["ink"], 600, track=-.035) + text(414, 172, CFG["tagline"], 24, t["soft"], track=-.01))
+def hero(t, line):
+    return svg(828, 220, text(414, 118, CFG["name"], 76, t["ink"], 600, track=-.035) + text(414, 172, line, 24, t["soft"], track=-.01))
 
 
 def stats(t, items):
@@ -136,6 +173,9 @@ def project(t, p, right, wide):
 def main():
     u = fetch()
     cc, cal = u["contributionsCollection"], u["contributionsCollection"]["contributionCalendar"]
+    live = {r["name"] for r in u["repositories"]["nodes"]}
+    CFG["hide"] = [current_name(n, live) for n in CFG["hide"]]
+    CFG["projects"] = {current_name(n, live): o for n, o in CFG["projects"].items()}
     repos = [r for r in u["repositories"]["nodes"] if r["name"] != USER and r["name"] not in CFG["hide"]]
     size = {}
     for r in repos:
@@ -168,7 +208,11 @@ def main():
                f'<img src="cards/{name}-light.svg" width="{width}" alt="{escape(alt)}"></picture>')
         return f'<a href="https://github.com/{USER}/{link}">{pic}</a>' if link else pic
 
-    rows = [card("hero", f'{CFG["name"]}. {CFG["tagline"]}', hero)]
+    with ThreadPoolExecutor(4) as pool:
+        names = [r["name"] for r in repos if r["languages"]["edges"]]
+        per_repo = dict(zip(names, pool.map(count_lines, names)))
+    lines = f'{sum(sum(f.values()) for f in per_repo.values()):,} lines of code'
+    rows = [card("hero", f'{CFG["name"]}. {lines}.', lambda t: hero(t, lines))]
     rows.append(card("stats", "Past year: " + ", ".join(f"{n} {l.lower()}" for n, l in items), lambda t: stats(t, items), 412) + "\n  " +
                 card("languages", "Languages: " + ", ".join(f"{k} {pct(v)}" for k, v in langs), lambda t: languages(t, langs), 412))
     rows.append(card("contributions", f'{cal["totalContributions"]} contributions in the past year', lambda t: heatmap(t, cal)))
