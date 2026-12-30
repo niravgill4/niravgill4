@@ -4,12 +4,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark-f71fa267c4.svg"><img src="cards/stats-light-f84e9cd6b9.svg" width="412" alt="Past year: 167 contributions, 114 commits, 42 pull requests, 5 active projects"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark-8655715e73.svg"><img src="cards/stats-light-4c748b7ef7.svg" width="412" alt="Past year: 168 contributions, 115 commits, 42 pull requests, 5 active projects"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark-9612a1cf67.svg"><img src="cards/languages-light-9164601851.svg" width="412" alt="Languages: TypeScript 67%, Rust 12%, JavaScript 10%, Python 7%, Other 5%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark-041f1ef8a8.svg"><img src="cards/contributions-light-7615d87302.svg" width="828" alt="167 contributions in the past year"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark-3afbabb7a7.svg"><img src="cards/contributions-light-ac6d11b22b.svg" width="828" alt="168 contributions in the past year"></picture>
 </p>
 
 <p align="center">
