@@ -3,7 +3,7 @@
   GITHUB_TOKEN=... python scripts/build.py          use live data
   python scripts/build.py --data saved.json         use a saved API response
 """
-import base64, datetime as dt, json, mimetypes, os, pathlib, re, sys, tarfile, textwrap, urllib.error, urllib.request
+import base64, datetime as dt, hashlib, json, mimetypes, os, pathlib, re, sys, tarfile, textwrap, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
 
@@ -201,11 +201,14 @@ def main():
     CARDS.mkdir(exist_ok=True)
     made = set()
     def card(name, alt, draw, width=828, link=None):
+        url = {}  # the file name changes with the picture, so GitHub never shows an old cached copy
         for theme, t in THEMES.items():
-            f = CARDS / f"{name}-{theme}.svg"; made.add(f.name)
-            f.write_text(draw(t), "utf-8", newline="\n")
-        pic = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="cards/{name}-dark.svg">'
-               f'<img src="cards/{name}-light.svg" width="{width}" alt="{escape(alt)}"></picture>')
+            body = draw(t)
+            f = CARDS / f"{name}-{theme}-{hashlib.sha256(body.encode()).hexdigest()[:10]}.svg"; made.add(f.name)
+            f.write_text(body, "utf-8", newline="\n")
+            url[theme] = f"cards/{f.name}"
+        pic = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{url["dark"]}">'
+               f'<img src="{url["light"]}" width="{width}" alt="{escape(alt)}"></picture>')
         return f'<a href="https://github.com/{USER}/{link}">{pic}</a>' if link else pic
 
     with ThreadPoolExecutor(4) as pool:
@@ -225,7 +228,7 @@ def main():
     rows += [escape(CFG["footer"]), f'<sub>{CFG["credits"]}</sub>']
     (ROOT / "README.md").write_text("<!-- Made by scripts/build.py. Edit profile.json instead. -->\n" +
                                     "\n\n".join(f'<p align="center">\n  {r}\n</p>' for r in rows) + "\n", "utf-8", newline="\n")
-    for f in CARDS.glob("*-*.svg"):  # cards of repos that are gone or hidden
+    for f in CARDS.glob("*-*.svg"):  # old versions, and cards of repos that are gone or hidden
         if f.name not in made:
             f.unlink()
     print(f"{len(made)} cards, {len(projects)} projects")
