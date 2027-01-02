@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark-bd8844ef71.svg"><img src="cards/contributions-light-8568e6b7d6.svg" width="828" alt="170 contributions in the past year"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="cards/contributions-dark-6d43c7c938.svg"><img src="cards/contributions-light-a075633914.svg" width="828" alt="170 contributions in the past year"></picture>
 </p>
 
 <p align="center">
